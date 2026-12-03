@@ -1,8 +1,9 @@
 local push = require "lib.push"
 Class = require "lib.class"
 
-require "classes.bird"
-require "classes.pipe"
+require "classes.Bird"
+require "classes.Pipe"
+require "classes.PipePair"
 
 local background = love.graphics.newImage("images/background.png")
 local backgroundScroll = 0
@@ -23,11 +24,14 @@ local WINDOW_HEIGHT = 720
 
 local bird = Bird()
 
-local pipes = {}
+math.randomseed(os.time())
+local pipePairs = {}
+
 local spawnTimer = 0
 
+local lastY = -PIPE_HEIGHT + math.random(80) + 20
+
 function love.load()
-  math.randomseed(os.time())
   love.graphics.setDefaultFilter("nearest", "nearest")
   love.window.setTitle("Flappy Bird!")
   love.window.setMode(WINDOW_WIDTH, WINDOW_HEIGHT, {
@@ -64,25 +68,29 @@ function love.update(dt)
   spawnTimer = spawnTimer + dt
 
   if spawnTimer > 2 then
-    table.insert(pipes, Pipe())
-    print('Added new pipe!')
-    spawnTimer = 0
-  end
+    local y = math.max(-PIPE_HEIGHT + 10,
+      math.min(lastY + math.random(-20, 20), VIRTUAL_HEIGHT - 90 - PIPE_HEIGHT))
+
+      lastY = y
+      table.insert(pipePairs, PipePair(y))
+      spawnTimer = 0
+    end
 
   backgroundScroll = (backgroundScroll + BACKGROUND_SCROLL_SPEED * dt) % BACKGROUND_LOOPING_POINT
 
   groundScroll = (groundScroll + GROUND_SCROLL_SPEED * dt) % VIRTUAL_WIDTH
 
+  bird:update(dt)
 
-  for k, pipe in pairs(pipes) do
-    pipe:update(dt)
+  for k, pair in pairs(pipePairs) do
+    pair:update(dt)
+  end
 
-    -- if pipe is no longer visible past left edge, remove it from scene
-    if pipe.x < -pipe.width then
-      table.remove(pipes, k)
+  for k, pair in pairs(pipePairs) do
+    if pair.remove then 
+      table.remove(pipePairs, k)   
     end
   end
-  bird:update(dt)
 
   love.keyboard.keysPressed = {}
 end
@@ -92,10 +100,11 @@ function love.draw()
 
   love.graphics.draw(background, -backgroundScroll, 0)
   bird:render()
-  
-  for k, pipe in pairs(pipes) do
-    pipe:render()
-  end 
+
+  for k, pair in pairs(pipePairs) do
+    pair:render()
+  end
+
   love.graphics.draw(ground, -groundScroll, VIRTUAL_HEIGHT - 16)
   push:finish()
 end
