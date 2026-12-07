@@ -11,6 +11,7 @@ require 'states/BaseState'
 require 'states/PlayState'
 require 'states/TitleScreenState'
 require "states.ScoreState"
+require "states.CountdownState"
 
 
 local background = love.graphics.newImage("images/background.png")
@@ -62,7 +63,8 @@ function love.load()
   gStateMachine = StateMachine {
     ['title'] = function() return TitleScreenState() end,
     ['play'] = function() return PlayState() end,
-    ['score'] = function () return ScoreState() end
+    ['score'] = function() return ScoreState() end,
+    ["count"] = function () return CountdownState() end,
   }
 
   gStateMachine:change('title')
