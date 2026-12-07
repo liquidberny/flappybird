@@ -8,7 +8,7 @@
     we then go back to the main menu.
 ]]
 
-PlayState = Class{__includes = BaseState}
+PlayState = Class { __includes = BaseState }
 
 PIPE_SPEED = 60
 PIPE_WIDTH = 70
@@ -21,6 +21,9 @@ function PlayState:init()
     self.bird = Bird()
     self.pipePairs = {}
     self.timer = 0
+
+    -- now keep track of our score
+    self.score = 0
 
     -- initialize our last recorded Y value for a gap placement to base other gaps off of
     self.lastY = -PIPE_HEIGHT + math.random(80) + 20
@@ -35,7 +38,7 @@ function PlayState:update(dt)
         -- modify the last Y coordinate we placed so pipe gaps aren't too far apart
         -- no higher than 10 pixels below the top edge of the screen,
         -- and no lower than a gap length (90 pixels) from the bottom
-        local y = math.max(-PIPE_HEIGHT + 10, 
+        local y = math.max(-PIPE_HEIGHT + 10,
             math.min(self.lastY + math.random(-20, 20), VIRTUAL_HEIGHT - 90 - PIPE_HEIGHT))
         self.lastY = y
 
@@ -48,6 +51,15 @@ function PlayState:update(dt)
 
     -- for every pair of pipes..
     for k, pair in pairs(self.pipePairs) do
+        -- score a point if the pipe has gone past the bird to the left all the way
+        -- be sure to ignore it if it's already been scored
+        if not pair.scored then
+            if pair.x + PIPE_WIDTH < self.bird.x then
+                self.score = self.score + 1
+                pair.scored = true
+            end
+        end
+
         -- update position of pair
         pair:update(dt)
     end
@@ -69,7 +81,9 @@ function PlayState:update(dt)
     for k, pair in pairs(self.pipePairs) do
         for l, pipe in pairs(pair.pipes) do
             if self.bird:collides(pipe) then
-                gStateMachine:change('title')
+                gStateMachine:change('score', {
+                    score = self.score
+                })
             end
         end
     end
@@ -81,9 +95,12 @@ function PlayState:update(dt)
 end
 
 function PlayState:render()
-    for k, pair in pairs(self.pipePairs) do
+    for k, pair in pairs(self. pipePairs) do
         pair:render()
     end
 
+    love.graphics.setFont(flappyFont)
+    love.graphics.print('Score: ' .. tostring(self.score), 8, 8)
+    
     self.bird:render()
 end
