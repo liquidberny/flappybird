@@ -52,6 +52,21 @@ function love.load()
   hugeFont = love.graphics.newFont('flappy.ttf', 56)
   love.graphics.setFont(flappyFont)
 
+  -- initialize our table of sounds
+  gSounds = {
+    ['jump'] = love.audio.newSource('jump.wav', 'static'),
+    ['explosion'] = love.audio.newSource('explosion.wav', 'static'),
+    ['hurt'] = love.audio.newSource('hurt.wav', 'static'),
+    ['score'] = love.audio.newSource('score.wav', 'static'),
+
+    -- https://freesound.org/people/xsgianni/sounds/388079/
+    ['music'] = love.audio.newSource('marios_way.mp3', 'static')
+  }
+
+  -- kick off music
+  gSounds['music']:setLooping(true)
+  gSounds['music']:play()
+
   love.window.setMode(WINDOW_WIDTH, WINDOW_HEIGHT, {
     resizable = true,
     vsync = true,
@@ -64,7 +79,7 @@ function love.load()
     ['title'] = function() return TitleScreenState() end,
     ['play'] = function() return PlayState() end,
     ['score'] = function() return ScoreState() end,
-    ["count"] = function () return CountdownState() end,
+    ["count"] = function() return CountdownState() end,
   }
 
   gStateMachine:change('title')
