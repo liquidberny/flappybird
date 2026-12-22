@@ -1,11 +1,11 @@
 PipePair = Class{}
 
 -- size of the gap between pipes
-local GAP_HEIGHT = 90
+local GAP_HEIGHT = 80
 
-function PipePair:init(y)
+function PipePair:init(y, gapAddition)
     -- initialize pipes past the end of the screen
-    self.x = VIRTUAL_WIDTH + 32
+    self.x = VIRTUAL_WIDTH +  (love.math.random(1, 3)*10)
 
     -- y value is for the topmost pipe; gap is a vertical shift of the second lower pipe
     self.y = y
@@ -13,7 +13,7 @@ function PipePair:init(y)
     -- instantiate two pipes that belong to this pair
     self.pipes = {
         ['upper'] = Pipe('top', self.y),
-        ['lower'] = Pipe('bottom', self.y + PIPE_HEIGHT + GAP_HEIGHT)
+        ['lower'] = Pipe('bottom', self.y + PIPE_HEIGHT + GAP_HEIGHT + gapAddition)
     }
 
     -- whether this pipe pair is ready to be removed from the scene
