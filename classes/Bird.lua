@@ -7,15 +7,15 @@ function Bird:init()
     self.y = VIRTUAL_HEIGHT / 2 - 8
     
     self.frames = {}
-    local frame_width = 17
-    local frame_height = 12
+    local frame_width = 34
+    local frame_height = 24
     
     local quad_width = SPRITE_SHEET:getWidth()
     local quad_height = SPRITE_SHEET:getHeight()
 
     for i = 0, 3 do
         table.insert(self.frames,
-            love.graphics.newQuad(3 + i * frame_width + 11 * i, 491, frame_width, frame_height, quad_width, quad_height))
+            love.graphics.newQuad(6 + i * frame_width + 22 * i, 982, frame_width, frame_height, quad_width, quad_height))
     end
 
 
