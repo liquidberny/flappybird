@@ -1,15 +1,27 @@
-Bird = Class{}
+Bird = Class {}
 
 local GRAVITY = 17
-
+--Sprites
 function Bird:init()
-    self.image = love.graphics.newImage('images/bird.png')
     self.x = VIRTUAL_WIDTH / 2 - 8
     self.y = VIRTUAL_HEIGHT / 2 - 8
+    
+    self.frames = {}
+    local frame_width = 17
+    local frame_height = 12
+    
+    local quad_width = SPRITE_SHEET:getWidth()
+    local quad_height = SPRITE_SHEET:getHeight()
 
-    self.width = self.image:getWidth()
-    self.height = self.image:getHeight()
+    for i = 0, 3 do
+        table.insert(self.frames,
+            love.graphics.newQuad(3 + i * frame_width + 11 * i, 491, frame_width, frame_height, quad_width, quad_height))
+    end
 
+
+    self.width = frame_width
+    self.height = frame_height
+    self.currentFrame = 1 
     self.dy = 0
 end
 
@@ -37,11 +49,14 @@ function Bird:update(dt)
     if love.keyboard.wasPressed('space') or love.mouse.wasPressed(1) then
         self.dy = -5
         gSounds['jump']:play()
-    end
 
+    end
     self.y = self.y + self.dy
+    
+    self.currentFrame = self.currentFrame > 3 and 1 or self.currentFrame + dt * 10  
+    
 end
 
 function Bird:render()
-    love.graphics.draw(self.image, self.x, self.y)
+    love.graphics.draw(SPRITE_SHEET, self.frames[math.floor(self.currentFrame)], self.x, self.y)
 end

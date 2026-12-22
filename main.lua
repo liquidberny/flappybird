@@ -13,6 +13,7 @@ require 'states/TitleScreenState'
 require "states.ScoreState"
 require "states.CountdownState"
 
+SPRITE_SHEET = love.graphics.newImage("images/sprite_sheet.png")
 
 local background = love.graphics.newImage("images/background.png")
 local backgroundScroll = 0
@@ -73,6 +74,7 @@ function love.load()
     fullscreen = false
   })
   push:setupScreen(VIRTUAL_WIDTH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, { upscale = "normal" })
+
 
   -- initialize state machine with all state-returning functions
   gStateMachine = StateMachine {
