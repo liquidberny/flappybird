@@ -1,3 +1,4 @@
+SPRITE_SHEET = love.graphics.newImage("images/sprite_sheet.png")
 local push = require "lib.push"
 Class = require "lib.class"
 
@@ -13,7 +14,6 @@ require 'states/TitleScreenState'
 require "states.ScoreState"
 require "states.CountdownState"
 
-SPRITE_SHEET = love.graphics.newImage("images/sprite_sheet.png")
 
 local background = love.graphics.newImage("images/background.png")
 local backgroundScroll = 0

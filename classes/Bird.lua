@@ -1,6 +1,6 @@
 Bird = Class {}
 
-local GRAVITY = 17
+local GRAVITY = 11
 --Sprites
 function Bird:init()
     self.x = VIRTUAL_WIDTH / 2 - 8
@@ -47,7 +47,7 @@ function Bird:update(dt)
     self.dy = self.dy + GRAVITY * dt
 
     if love.keyboard.wasPressed('space') or love.mouse.wasPressed(1) then
-        self.dy = -5
+        self.dy = -4
         gSounds['jump']:play()
 
     end
